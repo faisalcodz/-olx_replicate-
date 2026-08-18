@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Car - OLX{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card" style="max-width: 500px;">
+        <div class="auth-header">
+            <h1>Delete Car</h1>
+            <p>Are you sure you want to delete this listing?</p>
+        </div>
+        <div class="car-preview">
+            <p><strong>{{ car.title }}</strong></p>
+            <p>{{ car.year }} {{ car.make }} {{ car.model_name }} - Rs. {{ car.price }}</p>
+        </div>
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-block"><i class="fas fa-trash"></i> Yes, Delete</button>
+        </form>
+        <div class="auth-footer">
+            <p><a href="{% url 'my_cars' %}">Cancel and go back</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

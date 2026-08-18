@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}All Cars - OLX{% endblock %}
+
+{% block content %}
+<div class="section-container">
+    <div class="section-header">
+        <h1>All Cars</h1>
+        {% if user.is_authenticated %}
+            <a href="{% url 'car_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Post Ad</a>
+        {% endif %}
+    </div>
+
+    {% if cars %}
+        <div class="cars-grid">
+            {% for car in cars %}
+                <div class="car-card">
+                    {% if car.image %}
+                        <div class="car-image">
+                            <img src="{{ car.image.url }}" alt="{{ car.title }}">
+                        </div>
+                    {% else %}
+                        <div class="car-image car-placeholder">
+                            <i class="fas fa-car"></i>
+                        </div>
+                    {% endif %}
+                    <div class="car-info">
+                        <h3>{{ car.title }}</h3>
+                        <p class="car-details">{{ car.year }} {{ car.make }} {{ car.model_name }}</p>
+                        <p class="car-price">Rs. {{ car.price }}</p>
+                        <p class="car-location"><i class="fas fa-map-marker-alt"></i> {{ car.location }}</p>
+                        <a href="{% url 'car_detail' car.pk %}" class="btn btn-primary btn-block">View Details</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-car"></i>
+            <h2>No cars available</h2>
+            <p>Check back later for new listings.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

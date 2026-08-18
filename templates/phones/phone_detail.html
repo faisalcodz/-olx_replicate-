@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ phone.title }} - OLX{% endblock %}
+
+{% block content %}
+<div class="section-container">
+    <div class="car-detail">
+        {% if all_images %}
+        <div class="gallery-section">
+            <div class="gallery-main" id="phone-gallery-main">
+                {% for img in all_images %}
+                <img src="{{ img.url }}" alt="{{ phone.title }}" class="gallery-main-img {% if not forloop.first %}hidden{% endif %}" data-index="{{ forloop.counter0 }}">
+                {% endfor %}
+            </div>
+            {% if all_images|length > 1 %}
+            <div class="gallery-thumbnails" id="phone-thumbnails">
+                {% for img in all_images %}
+                <div class="gallery-thumb {% if forloop.first %}active{% endif %}" data-index="{{ forloop.counter0 }}">
+                    <img src="{{ img.url }}" alt="{{ phone.title }}">
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <div class="gallery-counter" id="phone-counter">1 / {{ all_images|length }}</div>
+        </div>
+        {% else %}
+        <div class="car-detail-image car-detail-placeholder">
+            <i class="fas fa-mobile-alt"></i>
+        </div>
+        {% endif %}
+
+        <div class="car-detail-info">
+            <h1>{{ phone.title }}</h1>
+            <p class="car-price">Rs. {{ phone.price }}</p>
+
+            <div class="car-specs">
+                <div class="spec-item">
+                    <i class="fas fa-industry"></i>
+                    <span>Brand: {{ phone.brand }}</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-cogs"></i>
+                    <span>Model: {{ phone.model_name }}</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-hdd"></i>
+                    <span>Storage: {{ phone.get_storage_display }}</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-tag"></i>
+                    <span>Condition: {{ phone.get_condition_display }}</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Location: {{ phone.location }}</span>
+                </div>
+            </div>
+
+            <div class="car-description">
+                <h3>Description</h3>
+                <p>{{ phone.description }}</p>
+            </div>
+
+            <div class="car-posted">
+                <p>Listed by {{ phone.user.first_name|default:phone.user.username }} on {{ phone.created_at|date:"F j, Y" }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if all_images|length > 1 %}
+<script>
+(function() {
+    const mainContainer = document.getElementById('phone-gallery-main');
+    const thumbnails = document.querySelectorAll('#phone-thumbnails .gallery-thumb');
+    const mainImages = document.querySelectorAll('.gallery-main-img');
+    const counter = document.getElementById('phone-counter');
+    const total = mainImages.length;
+    let current = 0;
+
+    function showImage(index) {
+        mainImages.forEach(function(img) { img.classList.add('hidden'); });
+        thumbnails.forEach(function(t) { t.classList.remove('active'); });
+        mainImages[index].classList.remove('hidden');
+        thumbnails[index].classList.add('active');
+        counter.textContent = (index + 1) + ' / ' + total;
+        current = index;
+    }
+
+    thumbnails.forEach(function(thumb) {
+        thumb.addEventListener('click', function() {
+            showImage(parseInt(this.dataset.index));
+        });
+    });
+
+    mainContainer.addEventListener('click', function() {
+        showImage((current + 1) % total);
+    });
+})();
+</script>
+{% endif %}
+{% endblock %}

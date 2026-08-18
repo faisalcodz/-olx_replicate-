@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load socialaccount %}
+
+{% block title %}Google Login - OLX{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1>Google Login</h1>
+            <p>Redirecting to Google...</p>
+        </div>
+
+        {% if process == "connect" %}
+            <p>Connect your Google account to OLX</p>
+        {% else %}
+            <p>Sign in with your Google account</p>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary btn-block">
+                {% if process == "connect" %}
+                    Connect Google Account
+                {% else %}
+                    Continue with Google
+                {% endif %}
+            </button>
+        </form>
+
+        <div class="auth-footer" style="margin-top: 20px;">
+            <p><a href="{% url 'account_login' %}">Back to Login</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}My Phones - OLX{% endblock %}
+
+{% block content %}
+<div class="section-container">
+    <div class="section-header">
+        <h1>My Phones</h1>
+        <a href="{% url 'phone_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add New Phone</a>
+    </div>
+
+    {% if phones %}
+        <div class="cars-grid">
+            {% for phone in phones %}
+                <div class="car-card">
+                    {% if phone.image %}
+                        <div class="car-image">
+                            <img src="{{ phone.image.url }}" alt="{{ phone.title }}">
+                        </div>
+                    {% else %}
+                        <div class="car-image car-placeholder">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                    {% endif %}
+                    <div class="car-info">
+                        <h3>{{ phone.title }}</h3>
+                        <p class="car-details">{{ phone.brand }} {{ phone.model_name }} - {{ phone.get_storage_display }}</p>
+                        <p class="car-price">Rs. {{ phone.price }}</p>
+                        <p class="car-location"><i class="fas fa-map-marker-alt"></i> {{ phone.location }}</p>
+                        <div class="car-status">
+                            {% if phone.is_active %}
+                                <span class="status-active">Active</span>
+                            {% else %}
+                                <span class="status-inactive">Inactive</span>
+                            {% endif %}
+                        </div>
+                        <div class="car-actions">
+                            <a href="{% url 'phone_edit' phone.pk %}" class="btn btn-outline btn-sm"><i class="fas fa-edit"></i> Edit</a>
+                            <a href="{% url 'phone_delete' phone.pk %}" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Delete</a>
+                            <a href="{% url 'phone_detail' phone.pk %}" class="btn btn-primary btn-sm">View</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-mobile-alt"></i>
+            <h2>No phones listed yet</h2>
+            <p>Start selling your phone by creating your first listing.</p>
+            <a href="{% url 'phone_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add Your First Phone</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
