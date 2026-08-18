@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ listing.title }} - OLX{% endblock %}
+
+{% block content %}
+<div class="section-container">
+    <div class="car-detail">
+        {% if all_images %}
+        <div class="gallery-section">
+            <div class="gallery-main" id="realestate-gallery-main">
+                {% for img in all_images %}
+                <img src="{{ img.url }}" alt="{{ listing.title }}" class="gallery-main-img {% if not forloop.first %}hidden{% endif %}" data-index="{{ forloop.counter0 }}">
+                {% endfor %}
+            </div>
+            {% if all_images|length > 1 %}
+            <div class="gallery-thumbnails" id="realestate-thumbnails">
+                {% for img in all_images %}
+                <div class="gallery-thumb {% if forloop.first %}active{% endif %}" data-index="{{ forloop.counter0 }}">
+                    <img src="{{ img.url }}" alt="{{ listing.title }}">
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <div class="gallery-counter" id="realestate-counter">1 / {{ all_images|length }}</div>
+        </div>
+        {% else %}
+        <div class="car-detail-image car-detail-placeholder">
+            <i class="fas fa-home"></i>
+        </div>
+        {% endif %}
+
+        <div class="car-detail-info">
+            <h1>{{ listing.title }}</h1>
+            <p class="car-price">Rs. {{ listing.price }}</p>
+
+            <div class="car-specs">
+                <div class="spec-item">
+                    <i class="fas fa-building"></i>
+                    <span>Type: {{ listing.get_property_type_display }}</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-ruler-combined"></i>
+                    <span>Area: {{ listing.area }} sq ft</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-bed"></i>
+                    <span>Bedrooms: {{ listing.bedrooms }}</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-bath"></i>
+                    <span>Bathrooms: {{ listing.bathrooms }}</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-tag"></i>
+                    <span>Condition: {{ listing.get_condition_display }}</span>
+                </div>
+                <div class="spec-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Location: {{ listing.location }}</span>
+                </div>
+            </div>
+
+            <div class="car-description">
+                <h3>Description</h3>
+                <p>{{ listing.description }}</p>
+            </div>
+
+            <div class="car-posted">
+                <p>Listed by {{ listing.user.first_name|default:listing.user.username }} on {{ listing.created_at|date:"F j, Y" }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if all_images|length > 1 %}
+<script>
+(function() {
+    const mainContainer = document.getElementById('realestate-gallery-main');
+    const thumbnails = document.querySelectorAll('#realestate-thumbnails .gallery-thumb');
+    const mainImages = document.querySelectorAll('.gallery-main-img');
+    const counter = document.getElementById('realestate-counter');
+    const total = mainImages.length;
+    let current = 0;
+
+    function showImage(index) {
+        mainImages.forEach(function(img) { img.classList.add('hidden'); });
+        thumbnails.forEach(function(t) { t.classList.remove('active'); });
+        mainImages[index].classList.remove('hidden');
+        thumbnails[index].classList.add('active');
+        counter.textContent = (index + 1) + ' / ' + total;
+        current = index;
+    }
+
+    thumbnails.forEach(function(thumb) {
+        thumb.addEventListener('click', function() {
+            showImage(parseInt(this.dataset.index));
+        });
+    });
+
+    mainContainer.addEventListener('click', function() {
+        showImage((current + 1) % total);
+    });
+})();
+</script>
+{% endif %}
+{% endblock %}

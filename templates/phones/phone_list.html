@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}All Phones - OLX{% endblock %}
+
+{% block content %}
+<div class="section-container">
+    <div class="section-header">
+        <h1>All Phones</h1>
+        {% if user.is_authenticated %}
+            <a href="{% url 'phone_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Post Ad</a>
+        {% endif %}
+    </div>
+
+    {% if phones %}
+        <div class="cars-grid">
+            {% for phone in phones %}
+                <div class="car-card">
+                    {% if phone.image %}
+                        <div class="car-image">
+                            <img src="{{ phone.image.url }}" alt="{{ phone.title }}">
+                        </div>
+                    {% else %}
+                        <div class="car-image car-placeholder">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                    {% endif %}
+                    <div class="car-info">
+                        <h3>{{ phone.title }}</h3>
+                        <p class="car-details">{{ phone.brand }} {{ phone.model_name }} - {{ phone.get_storage_display }}</p>
+                        <p class="car-price">Rs. {{ phone.price }}</p>
+                        <p class="car-location"><i class="fas fa-map-marker-alt"></i> {{ phone.location }}</p>
+                        <a href="{% url 'phone_detail' phone.pk %}" class="btn btn-primary btn-block">View Details</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-mobile-alt"></i>
+            <h2>No phones available</h2>
+            <p>Check back later for new listings.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

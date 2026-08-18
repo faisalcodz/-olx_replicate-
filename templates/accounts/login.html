@@ -10,24 +10,18 @@
             <p>Login to your account</p>
         </div>
 
-        <button class="btn btn-google btn-block">
-            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" class="google-icon">
-            Continue with Google
-        </button>
-
-        <div class="divider"><span>OR</span></div>
-
         {% if error %}
             <div class="alert alert-error">{{ error }}</div>
         {% endif %}
 
         <form method="POST" class="auth-form">
             {% csrf_token %}
+
             <div class="form-group">
                 <label for="name">Name</label>
                 <div class="input-wrapper">
                     <i class="fas fa-user"></i>
-                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" value="{{ request.POST.name }}" required>
                 </div>
             </div>
 

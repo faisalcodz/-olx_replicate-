@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}My Cars - OLX{% endblock %}
+
+{% block content %}
+<div class="section-container">
+    <div class="section-header">
+        <h1>My Cars</h1>
+        <a href="{% url 'car_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add New Car</a>
+    </div>
+
+    {% if cars %}
+        <div class="cars-grid">
+            {% for car in cars %}
+                <div class="car-card">
+                    {% if car.image %}
+                        <div class="car-image">
+                            <img src="{{ car.image.url }}" alt="{{ car.title }}">
+                        </div>
+                    {% else %}
+                        <div class="car-image car-placeholder">
+                            <i class="fas fa-car"></i>
+                        </div>
+                    {% endif %}
+                    <div class="car-info">
+                        <h3>{{ car.title }}</h3>
+                        <p class="car-details">{{ car.year }} {{ car.make }} {{ car.model_name }}</p>
+                        <p class="car-price">Rs. {{ car.price }}</p>
+                        <p class="car-location"><i class="fas fa-map-marker-alt"></i> {{ car.location }}</p>
+                        <div class="car-status">
+                            {% if car.is_active %}
+                                <span class="status-active">Active</span>
+                            {% else %}
+                                <span class="status-inactive">Inactive</span>
+                            {% endif %}
+                        </div>
+                        <div class="car-actions">
+                            <a href="{% url 'car_edit' car.pk %}" class="btn btn-outline btn-sm"><i class="fas fa-edit"></i> Edit</a>
+                            <a href="{% url 'car_delete' car.pk %}" class="btn btn-danger btn-sm"><i class="fas fa-trash"></i> Delete</a>
+                            <a href="{% url 'car_detail' car.pk %}" class="btn btn-primary btn-sm">View</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-car"></i>
+            <h2>No cars listed yet</h2>
+            <p>Start selling your car by creating your first listing.</p>
+            <a href="{% url 'car_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> Add Your First Car</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

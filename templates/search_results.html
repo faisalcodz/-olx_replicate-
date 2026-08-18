@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Search Results - OLX{% endblock %}
+
+{% block content %}
+<div class="section-container">
+    <div class="section-header">
+        <h1>Search Results for "{{ query }}"</h1>
+        <p>{{ total_results }} result{{ total_results|pluralize }} found</p>
+    </div>
+
+    {% if query %}
+        {% if cars %}
+            <h2 style="color: #002f34; margin-bottom: 20px;"><i class="fas fa-car"></i> Cars</h2>
+            <div class="cars-grid" style="margin-bottom: 40px;">
+                {% for car in cars %}
+                    <div class="car-card">
+                        {% if car.image %}
+                            <div class="car-image">
+                                <img src="{{ car.image.url }}" alt="{{ car.title }}">
+                            </div>
+                        {% else %}
+                            <div class="car-image car-placeholder">
+                                <i class="fas fa-car"></i>
+                            </div>
+                        {% endif %}
+                        <div class="car-info">
+                            <h3>{{ car.title }}</h3>
+                            <p class="car-details">{{ car.year }} {{ car.make }} {{ car.model_name }}</p>
+                            <p class="car-price">Rs. {{ car.price }}</p>
+                            <p class="car-location"><i class="fas fa-map-marker-alt"></i> {{ car.location }}</p>
+                            <a href="{% url 'car_detail' car.pk %}" class="btn btn-primary btn-block">View Details</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if phones %}
+            <h2 style="color: #002f34; margin-bottom: 20px;"><i class="fas fa-mobile-alt"></i> Phones</h2>
+            <div class="cars-grid" style="margin-bottom: 40px;">
+                {% for phone in phones %}
+                    <div class="car-card">
+                        {% if phone.image %}
+                            <div class="car-image">
+                                <img src="{{ phone.image.url }}" alt="{{ phone.title }}">
+                            </div>
+                        {% else %}
+                            <div class="car-image car-placeholder">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                        {% endif %}
+                        <div class="car-info">
+                            <h3>{{ phone.title }}</h3>
+                            <p class="car-details">{{ phone.brand }} {{ phone.model_name }} - {{ phone.storage }}</p>
+                            <p class="car-price">Rs. {{ phone.price }}</p>
+                            <p class="car-location"><i class="fas fa-map-marker-alt"></i> {{ phone.location }}</p>
+                            <a href="{% url 'phone_detail' phone.pk %}" class="btn btn-primary btn-block">View Details</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if properties %}
+            <h2 style="color: #002f34; margin-bottom: 20px;"><i class="fas fa-home"></i> Real Estate</h2>
+            <div class="cars-grid" style="margin-bottom: 40px;">
+                {% for property in properties %}
+                    <div class="car-card">
+                        {% if property.image %}
+                            <div class="car-image">
+                                <img src="{{ property.image.url }}" alt="{{ property.title }}">
+                            </div>
+                        {% else %}
+                            <div class="car-image car-placeholder">
+                                <i class="fas fa-home"></i>
+                            </div>
+                        {% endif %}
+                        <div class="car-info">
+                            <h3>{{ property.title }}</h3>
+                            <p class="car-details">{{ property.get_property_type_display }} - {{ property.bedrooms }} Bed, {{ property.bathrooms }} Bath</p>
+                            <p class="car-price">Rs. {{ property.price }}</p>
+                            <p class="car-location"><i class="fas fa-map-marker-alt"></i> {{ property.location }}</p>
+                            <a href="{% url 'realestate_detail' property.pk %}" class="btn btn-primary btn-block">View Details</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% if not cars and not phones and not properties %}
+            <div class="empty-state">
+                <i class="fas fa-search"></i>
+                <h2>No results found</h2>
+                <p>Try searching with different keywords.</p>
+                <a href="{% url 'home' %}" class="btn btn-primary">Back to Home</a>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-search"></i>
+            <h2>Enter a search term</h2>
+            <p>Type something in the search bar to find listings.</p>
+            <a href="{% url 'home' %}" class="btn btn-primary">Back to Home</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

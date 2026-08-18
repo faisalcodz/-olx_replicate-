@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ action }} Car - OLX{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card" style="max-width: 550px;">
+        <div class="auth-header">
+            <h1>{{ action }} Car</h1>
+            <p>Fill in the details to {{ action|lower }} your car listing</p>
+        </div>
+        <form method="post" enctype="multipart/form-data" class="auth-form">
+            {% csrf_token %}
+            {% for field in form %}
+                {% if field.name != 'image' %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="alert alert-error">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+                {% endif %}
+            {% endfor %}
+
+            <div class="form-group">
+                <label>Primary Image</label>
+                {{ form.image }}
+                {% if form.image.errors %}
+                    <div class="alert alert-error">{{ form.image.errors }}</div>
+                {% endif %}
+            </div>
+
+            {% if action == 'Edit' and existing_images %}
+            <div class="form-group">
+                <label>Existing Additional Images</label>
+                <div class="existing-images-grid">
+                    {% for img in existing_images %}
+                    <div class="existing-image-item">
+                        <img src="{{ img.image.url }}" alt="Car image">
+                        <label class="image-delete-checkbox">
+                            <input type="checkbox" name="delete_images" value="{{ img.pk }}">
+                            <span><i class="fas fa-trash"></i> Delete</span>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+                <p class="field-hint">Total images: {{ existing_images|length }} (max 5 additional)</p>
+            </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label>Additional Images (max 5)</label>
+                <input type="file" name="images" multiple accept="image/*" class="multi-file-input" id="car-images-input">
+                <p class="field-hint">Hold Ctrl/Cmd to select multiple files</p>
+                <div class="image-preview-grid" id="car-preview-grid"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block"><i class="fas fa-save"></i> {{ action }} Car</button>
+        </form>
+        <div class="auth-footer">
+            <p><a href="{% url 'my_cars' %}">Cancel and go back</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('car-images-input').addEventListener('change', function(e) {
+    const grid = document.getElementById('car-preview-grid');
+    grid.innerHTML = '';
+    const files = Array.from(e.target.files).slice(0, 5);
+    files.forEach(function(file) {
+        const reader = new FileReader();
+        reader.onload = function(ev) {
+            const div = document.createElement('div');
+            div.className = 'preview-image-item';
+            div.innerHTML = '<img src="' + ev.target.result + '" alt="Preview">';
+            grid.appendChild(div);
+        };
+        reader.readAsDataURL(file);
+    });
+});
+</script>
+{% endblock %}
